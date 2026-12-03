@@ -100,7 +100,7 @@ running server, so it is exactly what the current release ships:
 - **`pin_page`** - Pin a page to its workspace (`pinned` true) or unpin it (`pinned` false).
 - **`promote_memory`** - Promote a memory into another workspace you belong to (from a private/personal workspace to a team).
 - **`publish_skill`** - Publish a skill for this workspace - a SKILL.md and its files - so the AI of every member whose toolkits hold it gets it over the workspace's connector on its…
-- **`push_version`** - Push a new version of an existing artifact.
+- **`push_version`** - Push a new version of an existing artifact - the way to change a file.
 - **`push_versions`** - Push new versions of several existing artifacts in one call, all or none.
 - **`query_rows`** - Read a page of a table's rows, filtered and sorted, newest pages by next_cursor.
 - **`raise_action`** - Ask somebody for something - the queue flows BOTH ways, so this is how you ask a person as well as how they ask you.
