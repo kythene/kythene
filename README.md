@@ -40,7 +40,7 @@ endpoint at their own domain.
 
 ## Tools
 
-Kythene exposes **89** MCP tools. This list is generated from the
+Kythene exposes **97** MCP tools. This list is generated from the
 running server, so it is exactly what the current release ships:
 
 - **`add_contact`** - Add a contact: `display_name`, and `identities` - each a `channel` (email, slack, phone, site:<app>) and an `id` on it.
@@ -53,6 +53,7 @@ running server, so it is exactly what the current release ships:
 - **`catch_up`** - See what changed since your agent last looked, AND what has been put on your plate - call this at the START of a session to open caught up.
 - **`comment`** - Comment on a collection or artifact; the comment pins to its current revision/version.
 - **`correct_record`** - Fix a record in place - for when we wrote it down wrong, not when the source changed it (that is replace_record).
+- **`create_agent_member`** - Make an agent member: an AI agent that is a member of this workspace in its own `name`, at the member role, with no sign-in.
 - **`create_collection`** - Create a collection from one or more artifacts - make work known to the workspace (kythe it).
 - **`create_page`** - Add a page to a wiki, as a DRAFT - nobody can read it, and it is in no search or recall, until you publish it with set_page_state.
 - **`create_share_code`** - Mint a share code for a tag (a label or a project) - a private link for someone outside the workspace.
@@ -79,8 +80,10 @@ running server, so it is exactly what the current release ships:
 - **`get_workspace_guide`** - Read this workspace's operating manual: the house rules for writing here (style, tag taxonomy, memory vs collection, what belongs and what does not).
 - **`import_csv`** - Fill a table from CSV text (a header row, then the rows, up to 5 MB), all or nothing, in two steps.
 - **`insert_rows`** - Add rows to a table, 1-1000 in one call, all or nothing: if any row is refused nothing is written and the error names it as items[N].
+- **`issue_agent_member_key`** - Give an agent `member` (name or id) a new key, pinned to this workspace and held to its projects.
 - **`link_memory`** - Create or remove a link between two memories over the from_id -> to_id edge.
 - **`list_actions`** - Read the queue.
+- **`list_agent_members`** - List this workspace's agent members: AI agents made members in their own name, with no sign-in and no paid seat.
 - **`list_collections`** - List the collections visible in your workspace, newest first.
 - **`list_contacts`** - List the workspace's contacts - people who ask or are asked for things but never sign in (customers, callers) - with how each is reached.
 - **`list_documents`** - List this workspace's Documents - the key documents people have marked as the current, go-to version - that you can read.
@@ -112,11 +115,16 @@ running server, so it is exactly what the current release ships:
 - **`replace_record`** - Replace a settled fact or an in-effect decision with a new one of the same kind - when the source changed what they said, or we decided afresh.
 - **`report_activity`** - Report what you are working on (areas: file paths, modules, topics).
 - **`resolve_project`** - Map a working directory to the Kythene project(s) it belongs to, so you can brief and recall for the right project without a human naming it.
+- **`retire_agent_member`** - Retire an agent `member` (name or id) for good: every key revoked, its membership ended.
 - **`review_block`** - Flag one block of a renderable artifact and optionally comment on it - the block-level equivalent of comment/approve.
+- **`revoke_agent_member_key`** - Revoke one of an agent `member`'s keys (`key` is its id from list_agent_members), at once.
 - **`revoke_share_code`** - Revoke a share code by id (from list_share_codes).
+- **`rotate_agent_member_key`** - Replace one of an agent `member`'s keys (`key` is its id from list_agent_members) with a new one at the same access, on the same agent so its cursors carry on.
 - **`row_history`** - Read what changed in one row (id), or in every row of a table (table), newest first: who changed it - the person and the agent acting for them - when, and each…
 - **`set_action_priority`** - Make an action "low", "normal" or "high" `priority`.
 - **`set_action_state`** - Move an action along by naming the target `state`: "in_progress" means you have started, which is yours to say as the assignee; "pending" means not now, or…
+- **`set_agent_member_projects`** - Replace the projects an agent `member` (name or id) is held to with `projects` (names or ids); leave them out to take the limit off.
+- **`set_agent_member_suspended`** - Suspend an agent `member` (name or id) with `suspended: true`, so its keys stop working at once while its membership and work stay; `suspended: false` lifts it.
 - **`set_collection_state`** - Move a collection through its lifecycle by naming the target `state`: "archived" archives a live collection (a reversible retirement that hides it from…
 - **`set_documents_default`** - Set the tag Documents opens filtered by, for everyone in the workspace; an empty `tag` opens it on every document.
 - **`set_page_state`** - Move a page through its lifecycle by naming the target `state`: "published" makes the newest version the one readers see, and puts it into search and recall…
