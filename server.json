@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.kythene/kythene",
   "title": "Kythene",
-  "description": "Kythene is the all-in-one for an AI-native team working together with their AI: the work they share and review, a memory and wiki they all recall, the facts and decisions they've settled, the asks that pass between people and agents, and the toolkits and integrations each person's AI is given.",
+  "description": "Everything an AI-native team needs: reviewed work, team memory and wiki, facts, asks and toolkits.",
   "repository": {
     "url": "https://github.com/kythene/kythene",
     "source": "github"
