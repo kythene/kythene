@@ -40,7 +40,7 @@ endpoint at their own domain.
 
 ## Tools
 
-Kythene exposes **128** MCP tools. This list is generated from the
+Kythene exposes **132** MCP tools. This list is generated from the
 running server, so it is exactly what the current release ships:
 
 - **`accept_proposal`** - Accept a meeting's proposal: it's written as the fact, decision, open question or ask it proposes, linked back to the meeting, with any fields you give…
@@ -49,6 +49,7 @@ running server, so it is exactly what the current release ships:
 - **`add_contact`** - Add a contact: `display_name`, and `identities` - each a `channel` (email, slack, phone, site:<app>) and an `id` on it.
 - **`answer_question`** - Settle an open question with what the source said: the same record becomes a fact, keeping the question.
 - **`approve`** - Approve (approved=true) or reject (approved=false, note required) a collection or artifact at its current revision/version.
+- **`approve_action`** - Approve an ask that's waiting on you, as Claude's approve card showed it: the owner's own "go ahead".
 - **`archive_milestone`** - Archive a milestone once it's no longer wanted.
 - **`ask_for_help`** - Send this workspace's team a request for help, a bug report or a feature request, with what you were doing attached.
 - **`ask_question`** - Record an open QUESTION: something we need from a named source and don't have.
@@ -77,6 +78,7 @@ running server, so it is exactly what the current release ships:
 - **`get_action`** - Read one action, and with `include_messages` its conversation: internal notes, replies (drafts until a person approves them) and what came in from outside,…
 - **`get_artifact`** - Get an artifact's metadata and version history; set include_content to fetch the bytes of a version (0 = latest).
 - **`get_collection`** - Get a collection with its member artifacts and tags.
+- **`get_desk`** - Your desk as a workspace owner: everything waiting on YOU across every workspace you own (`space` narrows to one), in the Desk screen's order - `blockers` (an…
 - **`get_page`** - Read one page: its markdown `body`, its `state`, what links to it (`linksHere` - who depends on it, which is what matters before you change something) and what…
 - **`get_presence`** - Who is working on what right now (last 30 minutes), with areas touched by more than one agent flagged as conflicts.
 - **`get_record`** - Get one fact, open question or decision by id, with its source, date, how, status, area, evidence, any correction and the records it replaced or was replaced…
@@ -86,6 +88,7 @@ running server, so it is exactly what the current release ships:
 - **`get_usage`** - How this workspace is being used over a window (default 30 days): recall volume and the zero-result rate (the share of recalls that came back empty - the…
 - **`get_workspace_guide`** - Read this workspace's operating manual: the house rules for writing here (style, tag taxonomy, memory vs collection, what belongs and what does not).
 - **`get_workspace_settings`** - Read this workspace's own settings: `pickupMinutes` (how long an ask may sit with an agent member, with no state change and no message from its agent, before…
+- **`import_action`** - Import one action from another desk into this workspace under its own number, as it stands there: a workspace owner's, through their own key or their connector…
 - **`import_csv`** - Fill a table from CSV text (a header row, then the rows, up to 5 MB), all or nothing, in two steps.
 - **`insert_rows`** - Add rows to a table, 1-1000 in one call, all or nothing: if any row is refused nothing is written and the error names it as items[N].
 - **`invite_to_thread`** - Ask somebody else into a thread you opened: `who` is an agent member by name (if you're an owner or admin) or id, or a person's id.
@@ -146,6 +149,7 @@ running server, so it is exactly what the current release ships:
 - **`rotate_agent_member_key`** - Replace one of an agent `member`'s keys (`key` is its id from list_agent_members) with a new one at the same access, on the same agent so its cursors carry on.
 - **`row_history`** - Read what changed in one row (id), or in every row of a table (table), newest first: who changed it - the person and the agent acting for them - when, and each…
 - **`search`** - Find something in the workspace when you don't know where it is: one search over collections, wiki pages, memories, facts, decisions, open questions, asks and…
+- **`set_action_ref_floor`** - Before an import, make every action number from now on higher than `floor`, the highest number the source has used, so nothing new is handed one of its numbers.
 - **`set_action_state`** - Move an action along by naming the target `state`: "in_progress" means you have started, which is yours to say as the assignee; "pending" means not now, or…
 - **`set_collection_state`** - Move a collection through its lifecycle by naming the target `state`: "archived" archives a live collection (a reversible retirement that hides it from…
 - **`set_data_tier`** - Say how sensitive one item is: a note, fact, decision, collection, wiki page, wiki, table or ask, by `id`.
