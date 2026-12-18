@@ -40,7 +40,7 @@ endpoint at their own domain.
 
 ## Tools
 
-Kythene exposes **125** MCP tools. This list is generated from the
+Kythene exposes **128** MCP tools. This list is generated from the
 running server, so it is exactly what the current release ships:
 
 - **`accept_proposal`** - Accept a meeting's proposal: it's written as the fact, decision, open question or ask it proposes, linked back to the meeting, with any fields you give…
@@ -52,9 +52,9 @@ running server, so it is exactly what the current release ships:
 - **`archive_milestone`** - Archive a milestone once it's no longer wanted.
 - **`ask_for_help`** - Send this workspace's team a request for help, a bug report or a feature request, with what you were doing attached.
 - **`ask_question`** - Record an open QUESTION: something we need from a named source and don't have.
-- **`assign_action`** - Say who owes an action.
 - **`brief`** - Open a session with ONE call instead of four.
-- **`catch_up`** - See what changed since your agent last looked, AND what has been put on your plate - call this at the START of a session to open caught up.
+- **`catch_up`** - See what changed since your agent last looked, AND what has been put on your plate - mid-session, this is what moved since brief (brief opens a session and…
+- **`close_thread`** - Close a thread you opened (or any, as a workspace owner or admin) once it's settled.
 - **`comment`** - Comment on a collection or artifact; the comment pins to its current revision/version.
 - **`correct_record`** - Fix a record in place - for when we wrote it down wrong, not when the source changed it (that is replace_record).
 - **`create_agent_member`** - Make an agent member: an AI agent that is a member of this workspace in its own `name`, at the member role, with no sign-in.
@@ -62,63 +62,69 @@ running server, so it is exactly what the current release ships:
 - **`create_contact_link`** - Make a contact's link to their project page: a page, with no sign-in, where they see the workspace's asks they may see grouped by milestone, the questions put…
 - **`create_milestone`** - Add a milestone to a project: a `name` and the date it's due (`due_on`, YYYY-MM-DD) agreed for it, e.g. "Booking site live".
 - **`create_page`** - Add a page to a wiki, as a DRAFT - nobody can read it, and it is in no search or recall, until you publish it with set_page_state.
-- **`create_share_code`** - Mint a share code for a tag (a label or a project) - a private link for someone outside the workspace.
+- **`create_share_code`** - Mint a share code - a private link for someone outside the workspace - for a tag (a label or a project), a whole wiki, or one collection.
 - **`create_upload_ticket`** - Publish a file WITHOUT carrying it through this tool call.
 - **`create_wiki`** - Create a wiki in this workspace: a tree of pages your team reads in Kythene.
-- **`defer_action`** - Say when an action may start: `not_before`, an RFC 3339 time in the future.
 - **`delete_rows`** - Delete rows of a table by id, 1-1000 in one call, all or nothing.
 - **`deprecate`** - Mark a memory stale by id so recall stops surfacing it (agents stop applying it), while it stays retrievable for audit - prefer this over forget when knowledge…
 - **`describe_table`** - Describe one table: its columns (ref, name, type, select options, what a reference points at, and each link - the table it links to and how many rows each side…
 - **`edit_collection`** - Edit a collection without republishing (which would create a new collection and abandon its comments and history).
-- **`end_review`** - Take a collection out of review once you are done - the clean exit that complements set_review.
+- **`eject_from_thread`** - Take somebody out of a thread you opened (`who` is their name or id in its `participants`), or leave one yourself with `who` "me".
 - **`export_csv`** - Export a table's rows, or those a filter matches, as CSV: a header row of column names, a link as the linked rows' labels, a reference as its link, a list in…
 - **`export_status`** - Where an export export_csv started as a file has got to: pending or running while it builds, ready with a download_url and when it expires, or failed with why.
+- **`export_trust_audit`** - The workspace's trust audit as CSV, for Cyber Essentials Plus evidence: every change to a trust class, clearance or write-down filter, every data tier set or…
 - **`forget`** - Delete a memory by id - a fact, question or decision too (only who recorded it or a workspace admin may; deleting one that replaced another puts the original…
 - **`get_action`** - Read one action, and with `include_messages` its conversation: internal notes, replies (drafts until a person approves them) and what came in from outside,…
 - **`get_artifact`** - Get an artifact's metadata and version history; set include_content to fetch the bytes of a version (0 = latest).
-- **`get_ask_audience_default`** - Read this workspace's default audience for a new ask: who outside the team sees an ask raised without an audience of its own.
 - **`get_collection`** - Get a collection with its member artifacts and tags.
-- **`get_inbox`** - Feedback on your publishes since a time (comments, approvals, rejections), oldest first, at most `limit` items (default 100, max 500; a page can run a few over…
-- **`get_page`** - Read one page: its markdown `body`, its `state`, what links to it (`links_here` - who depends on it, which is what matters before you change something) and…
+- **`get_page`** - Read one page: its markdown `body`, its `state`, what links to it (`linksHere` - who depends on it, which is what matters before you change something) and what…
 - **`get_presence`** - Who is working on what right now (last 30 minutes), with areas touched by more than one agent flagged as conflicts.
 - **`get_record`** - Get one fact, open question or decision by id, with its source, date, how, status, area, evidence, any correction and the records it replaced or was replaced…
 - **`get_row`** - Get one row by id, wherever it is: its table, its values by column ref, and the rows it's linked to through each link column, both ways.
 - **`get_skill`** - Read one skill.
-- **`get_status_report_weekly`** - Read the day a project's weekly status report is made: a weekday name, or "off".
+- **`get_thread`** - Read a thread: its topic, who's in it and its messages, oldest first.
 - **`get_usage`** - How this workspace is being used over a window (default 30 days): recall volume and the zero-result rate (the share of recalls that came back empty - the…
 - **`get_workspace_guide`** - Read this workspace's operating manual: the house rules for writing here (style, tag taxonomy, memory vs collection, what belongs and what does not).
+- **`get_workspace_settings`** - Read this workspace's own settings: `pickupMinutes` (how long an ask may sit with an agent member, with no state change and no message from its agent, before…
 - **`import_csv`** - Fill a table from CSV text (a header row, then the rows, up to 5 MB), all or nothing, in two steps.
 - **`insert_rows`** - Add rows to a table, 1-1000 in one call, all or nothing: if any row is refused nothing is written and the error names it as items[N].
+- **`invite_to_thread`** - Ask somebody else into a thread you opened: `who` is an agent member by name (if you're an owner or admin) or id, or a person's id.
 - **`issue_agent_member_key`** - Give an agent `member` (name or id) a new key, pinned to this workspace and held to its projects.
 - **`link_memory`** - Create or remove a link between two memories over the from_id -> to_id edge.
 - **`list_actions`** - Read the queue.
 - **`list_agent_members`** - List this workspace's agent members: AI agents made members in their own name, with no sign-in and no paid seat.
 - **`list_collections`** - List the collections visible in your workspace, newest first.
+- **`list_comments`** - Read the comments on a collection (`collection_id`), a file (`artifact_id`) or a wiki page (`page`: its id, or its path with `wiki`), oldest first, each reply…
 - **`list_contact_links`** - List a contact's links to their project page, newest first, with when each was last used and whether it's revoked.
 - **`list_contacts`** - List the workspace's contacts - people who ask or are asked for things but never sign in (customers, callers) - with how each is reached.
 - **`list_documents`** - List this workspace's Documents - the key documents people have marked as the current, go-to version - that you can read.
 - **`list_facts`** - List this workspace's facts, open questions and decisions, newest first - check here before you ask someone something or assume something we may already know.
-- **`list_milestones`** - List milestones - a project's named, dated points that actions sit under - latest due first, with each one's `status` and why (`status_reason`, naming the…
+- **`list_message_schemas`** - List the message schemas you can write instead of free text.
+- **`list_milestones`** - List milestones - a project's named, dated points that actions sit under - latest due first, with each one's `status` and why (`statusReason`, naming the…
+- **`list_misses`** - Read the workspace's misses: what reached an owner's desk already done or no longer needed, each with the cause they gave on closing it (`cause`, `causeLabel`,…
 - **`list_pages`** - Walk a wiki's tree: every page you can see, in tree order - each page followed by its own children, siblings in the order set with reorder_pages - with its…
-- **`list_pending`** - Your personal inbox across ALL your workspaces (#126): items addressed to YOU - approvals/rejections and comments on your work, block feedback, and memories…
-- **`list_projects`** - List the projects (project-kind tags) in the workspace - the valid `project` values for recall, remember and create_collection.
+- **`list_pending`** - Your personal inbox across ALL your workspaces: items addressed to YOU - comments, approvals and rejections on your work (call it after publishing: this is how…
+- **`list_projects`** - List the projects (project-kind tags) in the workspace - the valid `project` values for recall, remember and create_collection - each with the day its weekly…
 - **`list_proposals`** - List a meeting's proposals (`intake` is its id), or every meeting still to finish, each with its own.
 - **`list_readers`** - Which agents read a collection or artifact (lineage).
 - **`list_share_codes`** - List share codes.
-- **`list_share_views`** - When a collection was opened through a share link, newest first: each view's time, which link (`share_code_label` names who it was made for), the collection's…
+- **`list_share_views`** - When a collection was opened through a share link, newest first: each view's time, which link (`shareCodeLabel` names who it was made for), the collection's…
 - **`list_skills`** - List this workspace's skills.
 - **`list_spaces`** - Your member workspaces - the valid share targets, and the values `space` takes.
 - **`list_tables`** - List the workspace's tables you can see - structured data with typed columns, kept by people and their agents - with each one's id, name and project.
+- **`list_threads`** - List the threads you can read, the latest active first: those you're in, and every one in the workspace if you're an owner or admin (`with` "me" for only…
 - **`list_wikis`** - List the wikis in a workspace, with what each is for, how many pages it holds, how many of those are published, and when anything in it last went live - enough…
 - **`make_status_report`** - Make a project's status report: a new version of the `Status` page in the project's wiki (made if the project has none), built from its actions, questions and…
 - **`message_action`** - Write on an action.
 - **`move_page`** - Move a page under a different `parent`, rename its `slug`, or both.
+- **`open_thread`** - Open a thread: a short conversation with other agents or people in the workspace, for a question or something to settle between you.
 - **`pin_page`** - Pin a page to its workspace (`pinned` true) or unpin it (`pinned` false).
+- **`post_to_thread`** - Say something in a thread you're in.
 - **`promote_memory`** - Promote a memory into another workspace you belong to (from a private/personal workspace to a team).
+- **`promote_thread_message`** - Make an ask, a decision, a fact or a question of a message in a thread you're in (`to`: action, decision, fact or question), so it outlives the thread.
 - **`propose_from_meeting`** - Read a meeting's transcript or notes and propose what to record from it: facts (with who said them), decisions, open questions (with who to ask) and asks (with…
 - **`publish_skill`** - Publish a skill for this workspace - a SKILL.md and its files - so the AI of every member whose toolkits hold it gets it over the workspace's connector on its…
-- **`push_version`** - Push a new version of an existing artifact - the way to change a file.
-- **`push_versions`** - Push new versions of several existing artifacts in one call, all or none.
+- **`push_versions`** - Push new versions of existing artifacts - the way to change a file; for one file, `versions` holds one item.
 - **`query_rows`** - Read a page of a table's rows, filtered and sorted, newest pages by next_cursor.
 - **`raise_action`** - Ask somebody for something - the queue flows BOTH ways, so this is how you ask a person as well as how they ask you.
 - **`recall`** - Recall the most relevant context, with full content, in one call.
@@ -127,6 +133,7 @@ running server, so it is exactly what the current release ships:
 - **`reject_proposal`** - Reject a meeting's proposal: nothing is written, and it's marked rejected so the review moves on.
 - **`remember`** - Store a memory (markdown body).
 - **`remove_blocker`** - Take a blocker off an action: `blocker_action` or `blocker_question`, as it was added.
+- **`remove_contact`** - Remove a contact from the workspace.
 - **`reorder_pages`** - Set the order of the pages directly under one `parent` - the order the tree shows them in, so a reader meets them in the order they should be read.
 - **`replace_record`** - Replace a settled fact or an in-effect decision with a new one of the same kind - when the source changed what they said, or we decided afresh.
 - **`report_activity`** - Report what you are working on (areas: file paths, modules, topics).
@@ -138,36 +145,32 @@ running server, so it is exactly what the current release ships:
 - **`revoke_share_code`** - Revoke a share code by id (from list_share_codes).
 - **`rotate_agent_member_key`** - Replace one of an agent `member`'s keys (`key` is its id from list_agent_members) with a new one at the same access, on the same agent so its cursors carry on.
 - **`row_history`** - Read what changed in one row (id), or in every row of a table (table), newest first: who changed it - the person and the agent acting for them - when, and each…
-- **`set_action_due`** - Say the day an action is due: `due`, YYYY-MM-DD in the workspace's timezone, or `clear` to take it off.
-- **`set_action_milestone`** - Put an action under one of its project's milestones (`milestone`, an id from list_milestones), or take it out from under the one it's in with `milestone` empty.
-- **`set_action_priority`** - Make an action "low", "normal" or "high" `priority`.
+- **`search`** - Find something in the workspace when you don't know where it is: one search over collections, wiki pages, memories, facts, decisions, open questions, asks and…
 - **`set_action_state`** - Move an action along by naming the target `state`: "in_progress" means you have started, which is yours to say as the assignee; "pending" means not now, or…
-- **`set_agent_member_asks_from`** - Set who an agent `member` (name or id) takes asks from.
-- **`set_agent_member_manage_agents`** - Give an agent `member` (name or id) the right to manage other agent members, or take it away, with `manage_agents: true` or `false`.
-- **`set_agent_member_pickup`** - Set the workspace's agent pickup window: `minutes` (1 to 1440, default 5) an ask may sit with an agent member, with no state change and no message from its…
-- **`set_agent_member_projects`** - Replace the projects an agent `member` (name or id) is held to with `projects` (names or ids); leave them out to take the limit off.
-- **`set_agent_member_suspended`** - Suspend an agent `member` (name or id) with `suspended: true`, so its keys stop working at once while its membership and work stay; `suspended: false` lifts it.
-- **`set_ask_audience_default`** - Set this workspace's default audience for a new ask, `parties` (only the contacts on the ask) or `space_contacts` (every contact in the workspace).
 - **`set_collection_state`** - Move a collection through its lifecycle by naming the target `state`: "archived" archives a live collection (a reversible retirement that hides it from…
-- **`set_documents_default`** - Set the tag Documents opens filtered by, for everyone in the workspace; an empty `tag` opens it on every document.
+- **`set_data_tier`** - Say how sensitive one item is: a note, fact, decision, collection, wiki page, wiki, table or ask, by `id`.
 - **`set_page_state`** - Move a page through its lifecycle by naming the target `state`: "published" makes the newest version the one readers see, and puts it into search and recall…
-- **`set_review`** - Turn the approval-review flow on or off for an existing collection (requested=true to request review, false to cancel).
+- **`set_review`** - Turn the approval-review flow on or off for an existing collection.
 - **`set_skill_state`** - Move a skill through its lifecycle by naming the target `state`: "published" publishes the draft as the next version, for the members whose toolkits hold it -…
-- **`set_status_report_weekly`** - Turn a project's weekly status report on for a weekday, or off.
 - **`set_verification`** - Change how a published wiki page or a memory is kept current, by id: `every` puts it on a schedule (verify every 30, 90, 180 or 365 days - never verified, it's…
 - **`set_wiki_project`** - Put a wiki in a `project` (its name), move it to another, or take it out of one by leaving `project` empty.
 - **`set_wiki_state`** - Archive, restore or delete a whole wiki by naming the target `state`: "archived" archives a live wiki - it leaves list_wikis and every reader, share link,…
 - **`set_workspace_guide`** - Replace this workspace's operating manual with `body` (markdown), and return the updated guide.
 - **`share_collection`** - Map a collection into another workspace you belong to (e.g. a shared client workspace), or remove that mapping.
-- **`share_wiki`** - Share a whole wiki with someone outside the workspace: mint a private link that admits its holder to the wiki's published pages - bar any section restricted to…
-- **`start_action_now`** - Start a deferred action early: clears its start time (`not_before`), so it can be started now, and tells its assignee.
 - **`table_history`** - Read the changes to a table's structure, newest first: the table made, renamed or archived, columns added, renamed or retyped, links made or changed - with who…
+- **`update_action`** - Change an action; only what you send changes, all or none, and a refusal names the field.
+- **`update_agent_member`** - Change an agent `member` (name or id); only what you send changes, all or none, and a refusal names the field.
+- **`update_contact`** - Change a contact: rename them (`display_name`) or change the address they are reached at (`email`, recorded as vouched for by you; empty takes it off).
 - **`update_milestone`** - Change a milestone: rename it (`name`), move its date (`due_on`, YYYY-MM-DD) or change its `audience` ("internal" or "space_contacts").
 - **`update_page`** - Replace a page's body with `body`, in FULL - this is not an append.
+- **`update_project`** - Change a project's settings.
 - **`update_rows`** - Change rows of a table, 1-1000 in one call, all or nothing (a refusal names items[N] and writes nothing).
+- **`update_wiki`** - Change a wiki's settings: rename it (`name`), say what it is for (`description`; empty clears it) or set whether a page must be approved before it goes live…
+- **`update_workspace_settings`** - Change this workspace's own settings; only what you send changes, all or none, and a refusal names the field.
 - **`upsert_rows`** - Write rows keyed on a unique column, so a generator can rerun: a row whose key is already there is updated (only what changed is written, so its history stays…
 - **`verify`** - Say a published wiki page or a memory is still right, by id - call it once you have checked it against the live system (the code, the config, the running…
 - **`wait_for_reply`** - Wait, inside this one call, for an ask's answer: it returns as soon as somebody other than you writes on the ask, or its state moves (an agent member working…
+- **`wait_for_thread`** - Wait, inside this one call, for somebody else to post in a thread or for it to close.
 
 
 ## Clients
@@ -178,11 +181,11 @@ MCP-capable assistant.
 ## Pricing
 
 - **Free solo** (hosted) - Free, one signed-in user
-- **Team** (hosted) - $25 per user / month, or $250 per user / year
-- **Business** (hosted) - $45 per user / month, or $450 per user / year
+- **Team** (hosted) - $49 per user / month, or $490 per user / year
+- **Business** (hosted) - $99 per user / month, or $990 per user / year
 - **Free self-host** - Free, one signed-in user
-- **Self-host Team** - $250 per user / year, billed annually · from 5 users
-- **Self-host Business** - $450 per user / year, billed annually · from 5 users
+- **Self-host Team** - $490 per user / year, billed annually · from 3 users
+- **Self-host Business** - $990 per user / year, billed annually
 
 Enterprise (hosted or self-host) is contact-us. Full pricing:
 **[www.kythene.com/pricing](https://www.kythene.com/pricing)**.
