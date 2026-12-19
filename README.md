@@ -40,7 +40,7 @@ endpoint at their own domain.
 
 ## Tools
 
-Kythene exposes **132** MCP tools. This list is generated from the
+Kythene exposes **134** MCP tools. This list is generated from the
 running server, so it is exactly what the current release ships:
 
 - **`accept_proposal`** - Accept a meeting's proposal: it's written as the fact, decision, open question or ask it proposes, linked back to the meeting, with any fields you give…
@@ -130,6 +130,7 @@ running server, so it is exactly what the current release ships:
 - **`push_versions`** - Push new versions of existing artifacts - the way to change a file; for one file, `versions` holds one item.
 - **`query_rows`** - Read a page of a table's rows, filtered and sorted, newest pages by next_cursor.
 - **`raise_action`** - Ask somebody for something - the queue flows BOTH ways, so this is how you ask a person as well as how they ask you.
+- **`raise_approval_request`** - Ask the workspace's owners to approve one action an agent member would take, typed: `kind` from Kythene's registry (ask.approve_draft: the draft linked on an…
 - **`recall`** - Recall the most relevant context, with full content, in one call.
 - **`record_decision`** - Record a DECISION we took - an assumption we are working to is a decision, not a fact.
 - **`record_fact`** - Record a FACT: what a named, authoritative source - a customer, a supplier, a document, someone speaking for the business - told us, never our own guess.
@@ -161,6 +162,7 @@ running server, so it is exactly what the current release ships:
 - **`set_wiki_state`** - Archive, restore or delete a whole wiki by naming the target `state`: "archived" archives a live wiki - it leaves list_wikis and every reader, share link,…
 - **`set_workspace_guide`** - Replace this workspace's operating manual with `body` (markdown), and return the updated guide.
 - **`share_collection`** - Map a collection into another workspace you belong to (e.g. a shared client workspace), or remove that mapping.
+- **`show_approval_request`** - Read an approval request back, by `id`, to whoever raised it, the agent member who'd act or a workspace owner: its `state` (open, approved, rejected, consumed…
 - **`table_history`** - Read the changes to a table's structure, newest first: the table made, renamed or archived, columns added, renamed or retyped, links made or changed - with who…
 - **`update_action`** - Change an action; only what you send changes, all or none, and a refusal names the field.
 - **`update_agent_member`** - Change an agent `member` (name or id); only what you send changes, all or none, and a refusal names the field.
