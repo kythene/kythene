@@ -40,12 +40,12 @@ endpoint at their own domain.
 
 ## Tools
 
-Kythene exposes **134** MCP tools. This list is generated from the
+Kythene exposes **137** MCP tools. This list is generated from the
 running server, so it is exactly what the current release ships:
 
 - **`accept_proposal`** - Accept a meeting's proposal: it's written as the fact, decision, open question or ask it proposes, linked back to the meeting, with any fields you give…
 - **`add_action_link`** - Add a link to an action after the ones it has: `link` with its `kind` and `ref` - a Kythene item in this workspace (collection, artifact, memory or page, by…
-- **`add_blocker`** - Say an action can't start until something else is done: `blocker_action`, another action in this workspace, or `blocker_question`, an open question (a fact…
+- **`add_blocker`** - Say an action can't start until something else is done: `blocker_action`, another action in this workspace, `blocker_question`, an open question (a fact record…
 - **`add_contact`** - Add a contact: `display_name`, and `identities` - each a `channel` (email, slack, phone, site:<app>) and an `id` on it.
 - **`answer_question`** - Settle an open question with what the source said: the same record becomes a fact, keeping the question.
 - **`approve`** - Approve (approved=true) or reject (approved=false, note required) a collection or artifact at its current revision/version.
@@ -102,6 +102,7 @@ running server, so it is exactly what the current release ships:
 - **`list_contacts`** - List the workspace's contacts - people who ask or are asked for things but never sign in (customers, callers) - with how each is reached.
 - **`list_documents`** - List this workspace's Documents - the key documents people have marked as the current, go-to version - that you can read.
 - **`list_facts`** - List this workspace's facts, open questions and decisions, newest first - check here before you ask someone something or assume something we may already know.
+- **`list_goals`** - List the workspace's goals, newest first: `live` true for only those asks may be raised under now, `project` for one project's.
 - **`list_message_schemas`** - List the message schemas you can write instead of free text.
 - **`list_milestones`** - List milestones - a project's named, dated points that actions sit under - latest due first, with each one's `status` and why (`statusReason`, naming the…
 - **`list_misses`** - Read the workspace's misses: what reached an owner's desk already done or no longer needed, each with the cause they gave on closing it (`cause`, `causeLabel`,…
@@ -131,12 +132,13 @@ running server, so it is exactly what the current release ships:
 - **`query_rows`** - Read a page of a table's rows, filtered and sorted, newest pages by next_cursor.
 - **`raise_action`** - Ask somebody for something - the queue flows BOTH ways, so this is how you ask a person as well as how they ask you.
 - **`raise_approval_request`** - Ask the workspace's owners to approve one action an agent member would take, typed: `kind` from Kythene's registry (ask.approve_draft: the draft linked on an…
+- **`raise_goal`** - Write down an outcome the owner wants as a goal, so they approve it once rather than each step: `title` is the outcome in their own words, `done_when` when…
 - **`recall`** - Recall the most relevant context, with full content, in one call.
 - **`record_decision`** - Record a DECISION we took - an assumption we are working to is a decision, not a fact.
 - **`record_fact`** - Record a FACT: what a named, authoritative source - a customer, a supplier, a document, someone speaking for the business - told us, never our own guess.
 - **`reject_proposal`** - Reject a meeting's proposal: nothing is written, and it's marked rejected so the review moves on.
 - **`remember`** - Store a memory (markdown body).
-- **`remove_blocker`** - Take a blocker off an action: `blocker_action` or `blocker_question`, as it was added.
+- **`remove_blocker`** - Take a blocker off an action: `blocker_action`, `blocker_question` or `blocker_issue` (the ticket stays linked), as it was added.
 - **`remove_contact`** - Remove a contact from the workspace.
 - **`reorder_pages`** - Set the order of the pages directly under one `parent` - the order the tree shows them in, so a reader meets them in the order they should be read.
 - **`replace_record`** - Replace a settled fact or an in-effect decision with a new one of the same kind - when the source changed what they said, or we decided afresh.
@@ -163,6 +165,7 @@ running server, so it is exactly what the current release ships:
 - **`set_workspace_guide`** - Replace this workspace's operating manual with `body` (markdown), and return the updated guide.
 - **`share_collection`** - Map a collection into another workspace you belong to (e.g. a shared client workspace), or remove that mapping.
 - **`show_approval_request`** - Read an approval request back, by `id`, to whoever raised it, the agent member who'd act or a workspace owner: its `state` (open, approved, rejected, consumed…
+- **`show_goal`** - Read a goal back by its id (`goal`): its `state` (proposed - waiting for an owner's approval -, approved, withdrawn, done or expired), whether it's `live`…
 - **`table_history`** - Read the changes to a table's structure, newest first: the table made, renamed or archived, columns added, renamed or retyped, links made or changed - with who…
 - **`update_action`** - Change an action; only what you send changes, all or none, and a refusal names the field.
 - **`update_agent_member`** - Change an agent `member` (name or id); only what you send changes, all or none, and a refusal names the field.
