@@ -5,7 +5,7 @@
 <h1 align="center">Kythene</h1>
 
 <p align="center">
-  Everything an AI-native team needs to work together.
+  The hub for your people and their AI agents.
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 
 ---
 
-Kythene is the all-in-one for an AI-native team working together with their AI: the work they share and review, a memory and wiki they all recall, the facts and decisions they've settled, the asks that pass between people and agents, and the toolkits and integrations each person's AI is given. It connects over MCP to Claude, Cursor, Codex and other agents, and runs hosted or self-hosted on your own infrastructure.
+Kythene is the neutral hub where a team's people and AI agents work together. It takes agents from any vendor, keeps one record of knowledge, decisions and work with a name on every change, and holds each agent to what it may read and what it may send to a more trusted one. Kythene doesn't run your agents: they run wherever you run your AI (Claude, ChatGPT, Cursor, Codex or your own code) and connect to it over MCP. Use it hosted, or self-host it on your own infrastructure.
 
 ## Connect in one paste
 
@@ -40,16 +40,16 @@ endpoint at their own domain.
 
 ## Tools
 
-Kythene exposes **137** MCP tools. This list is generated from the
+Kythene exposes **138** MCP tools. This list is generated from the
 running server, so it is exactly what the current release ships:
 
-- **`accept_proposal`** - Accept a meeting's proposal: it's written as the fact, decision, open question or ask it proposes, linked back to the meeting, with any fields you give…
+- **`accept_proposal`** - Accept a meeting's proposal: it's written as the fact, decision, open question or action it proposes, linked back to the meeting, with any fields you give…
 - **`add_action_link`** - Add a link to an action after the ones it has: `link` with its `kind` and `ref` - a Kythene item in this workspace (collection, artifact, memory or page, by…
 - **`add_blocker`** - Say an action can't start until something else is done: `blocker_action`, another action in this workspace, `blocker_question`, an open question (a fact record…
 - **`add_contact`** - Add a contact: `display_name`, and `identities` - each a `channel` (email, slack, phone, site:<app>) and an `id` on it.
 - **`answer_question`** - Settle an open question with what the source said: the same record becomes a fact, keeping the question.
 - **`approve`** - Approve (approved=true) or reject (approved=false, note required) a collection or artifact at its current revision/version.
-- **`approve_action`** - Approve an ask that's waiting on you, as Claude's approve card showed it: the owner's own "go ahead".
+- **`approve_action`** - Approve an action that's waiting on you, as Claude's approve card showed it: the owner's own "go ahead".
 - **`archive_milestone`** - Archive a milestone once it's no longer wanted.
 - **`ask_for_help`** - Send this workspace's team a request for help, a bug report or a feature request, with what you were doing attached.
 - **`ask_question`** - Record an open QUESTION: something we need from a named source and don't have.
@@ -60,7 +60,7 @@ running server, so it is exactly what the current release ships:
 - **`correct_record`** - Fix a record in place - for when we wrote it down wrong, not when the source changed it (that is replace_record).
 - **`create_agent_member`** - Make an agent member: an AI agent that is a member of this workspace in its own `name`, at the member role, with no sign-in.
 - **`create_collection`** - Create a collection from one or more artifacts - make work known to the workspace (kythe it).
-- **`create_contact_link`** - Make a contact's link to their project page: a page, with no sign-in, where they see the workspace's asks they may see grouped by milestone, the questions put…
+- **`create_contact_link`** - Make a contact's link to their project page: a page, with no sign-in, where they see the workspace's actions they may see grouped by milestone, the questions…
 - **`create_milestone`** - Add a milestone to a project: a `name` and the date it's due (`due_on`, YYYY-MM-DD) agreed for it, e.g. "Booking site live".
 - **`create_page`** - Add a page to a wiki, as a DRAFT - nobody can read it, and it is in no search or recall, until you publish it with set_page_state.
 - **`create_share_code`** - Mint a share code - a private link for someone outside the workspace - for a tag (a label or a project), a whole wiki, or one collection.
@@ -87,11 +87,11 @@ running server, so it is exactly what the current release ships:
 - **`get_thread`** - Read a thread: its topic, who's in it and its messages, oldest first.
 - **`get_usage`** - How this workspace is being used over a window (default 30 days): recall volume and the zero-result rate (the share of recalls that came back empty - the…
 - **`get_workspace_guide`** - Read this workspace's operating manual: the house rules for writing here (style, tag taxonomy, memory vs collection, what belongs and what does not).
-- **`get_workspace_settings`** - Read this workspace's own settings: `pickupMinutes` (how long an ask may sit with an agent member, with no state change and no message from its agent, before…
+- **`get_workspace_settings`** - Read this workspace's own settings: `pickupMinutes` (how long an action may sit with an agent member, with no state change and no message from its agent,…
 - **`import_action`** - Import one action from another desk into this workspace under its own number, as it stands there: a workspace owner's, through their own key or their connector…
 - **`import_csv`** - Fill a table from CSV text (a header row, then the rows, up to 5 MB), all or nothing, in two steps.
 - **`insert_rows`** - Add rows to a table, 1-1000 in one call, all or nothing: if any row is refused nothing is written and the error names it as items[N].
-- **`invite_to_thread`** - Ask somebody else into a thread you opened: `who` is an agent member by name (if you're an owner or admin) or id, or a person's id.
+- **`invite_to_thread`** - Ask somebody else into a thread you opened: `who` is an agent member by name or id, or a person's id.
 - **`issue_agent_member_key`** - Give an agent `member` (name or id) a new key, pinned to this workspace and held to its projects.
 - **`link_memory`** - Create or remove a link between two memories over the from_id -> to_id edge.
 - **`list_actions`** - Read the queue.
@@ -102,7 +102,7 @@ running server, so it is exactly what the current release ships:
 - **`list_contacts`** - List the workspace's contacts - people who ask or are asked for things but never sign in (customers, callers) - with how each is reached.
 - **`list_documents`** - List this workspace's Documents - the key documents people have marked as the current, go-to version - that you can read.
 - **`list_facts`** - List this workspace's facts, open questions and decisions, newest first - check here before you ask someone something or assume something we may already know.
-- **`list_goals`** - List the workspace's goals, newest first: `live` true for only those asks may be raised under now, `project` for one project's.
+- **`list_goals`** - List the workspace's goals, newest first: `live` true for only those actions may be raised under now, `project` for one project's.
 - **`list_message_schemas`** - List the message schemas you can write instead of free text.
 - **`list_milestones`** - List milestones - a project's named, dated points that actions sit under - latest due first, with each one's `status` and why (`statusReason`, naming the…
 - **`list_misses`** - Read the workspace's misses: what reached an owner's desk already done or no longer needed, each with the cause they gave on closing it (`cause`, `causeLabel`,…
@@ -125,19 +125,20 @@ running server, so it is exactly what the current release ships:
 - **`pin_page`** - Pin a page to its workspace (`pinned` true) or unpin it (`pinned` false).
 - **`post_to_thread`** - Say something in a thread you're in.
 - **`promote_memory`** - Promote a memory into another workspace you belong to (from a private/personal workspace to a team).
-- **`promote_thread_message`** - Make an ask, a decision, a fact or a question of a message in a thread you're in (`to`: action, decision, fact or question), so it outlives the thread.
-- **`propose_from_meeting`** - Read a meeting's transcript or notes and propose what to record from it: facts (with who said them), decisions, open questions (with who to ask) and asks (with…
+- **`promote_thread_message`** - Make an action, a decision, a fact or a question of a message in a thread you're in (`to`: action, decision, fact or question), so it outlives the thread.
+- **`propose_from_meeting`** - Read a meeting's transcript or notes and propose what to record from it: facts (with who said them), decisions, open questions (with who to ask) and actions…
 - **`publish_skill`** - Publish a skill for this workspace - a SKILL.md and its files - so the AI of every member whose toolkits hold it gets it over the workspace's connector on its…
 - **`push_versions`** - Push new versions of existing artifacts - the way to change a file; for one file, `versions` holds one item.
 - **`query_rows`** - Read a page of a table's rows, filtered and sorted, newest pages by next_cursor.
 - **`raise_action`** - Ask somebody for something - the queue flows BOTH ways, so this is how you ask a person as well as how they ask you.
-- **`raise_approval_request`** - Ask the workspace's owners to approve one action an agent member would take, typed: `kind` from Kythene's registry (ask.approve_draft: the draft linked on an…
+- **`raise_approval_request`** - Ask the workspace's owners to approve one step an agent member would take, typed: `kind` from Kythene's registry (ask.approve_draft: the draft linked on an…
 - **`raise_goal`** - Write down an outcome the owner wants as a goal, so they approve it once rather than each step: `title` is the outcome in their own words, `done_when` when…
 - **`recall`** - Recall the most relevant context, with full content, in one call.
 - **`record_decision`** - Record a DECISION we took - an assumption we are working to is a decision, not a fact.
 - **`record_fact`** - Record a FACT: what a named, authoritative source - a customer, a supplier, a document, someone speaking for the business - told us, never our own guess.
 - **`reject_proposal`** - Reject a meeting's proposal: nothing is written, and it's marked rejected so the review moves on.
 - **`remember`** - Store a memory (markdown body).
+- **`remove_action_link`** - Take one link off an open action: `link` is its `id` from the action's links, a hidden one's included.
 - **`remove_blocker`** - Take a blocker off an action: `blocker_action`, `blocker_question` or `blocker_issue` (the ticket stays linked), as it was added.
 - **`remove_contact`** - Remove a contact from the workspace.
 - **`reorder_pages`** - Set the order of the pages directly under one `parent` - the order the tree shows them in, so a reader meets them in the order they should be read.
@@ -151,11 +152,11 @@ running server, so it is exactly what the current release ships:
 - **`revoke_share_code`** - Revoke a share code by id (from list_share_codes).
 - **`rotate_agent_member_key`** - Replace one of an agent `member`'s keys (`key` is its id from list_agent_members) with a new one at the same access, on the same agent so its cursors carry on.
 - **`row_history`** - Read what changed in one row (id), or in every row of a table (table), newest first: who changed it - the person and the agent acting for them - when, and each…
-- **`search`** - Find something in the workspace when you don't know where it is: one search over collections, wiki pages, memories, facts, decisions, open questions, asks and…
+- **`search`** - Find something in the workspace when you don't know where it is: one search over collections, wiki pages, memories, facts, decisions, open questions, actions…
 - **`set_action_ref_floor`** - Before an import, make every action number from now on higher than `floor`, the highest number the source has used, so nothing new is handed one of its numbers.
 - **`set_action_state`** - Move an action along by naming the target `state`: "in_progress" means you have started, which is yours to say as the assignee; "pending" means not now, or…
 - **`set_collection_state`** - Move a collection through its lifecycle by naming the target `state`: "archived" archives a live collection (a reversible retirement that hides it from…
-- **`set_data_tier`** - Say how sensitive one item is: a note, fact, decision, collection, wiki page, wiki, table or ask, by `id`.
+- **`set_data_tier`** - Say how sensitive one item is: a note, fact, decision, collection, wiki page, wiki, table or action, by `id`.
 - **`set_page_state`** - Move a page through its lifecycle by naming the target `state`: "published" makes the newest version the one readers see, and puts it into search and recall…
 - **`set_review`** - Turn the approval-review flow on or off for an existing collection.
 - **`set_skill_state`** - Move a skill through its lifecycle by naming the target `state`: "published" publishes the draft as the next version, for the members whose toolkits hold it -…
@@ -178,7 +179,7 @@ running server, so it is exactly what the current release ships:
 - **`update_workspace_settings`** - Change this workspace's own settings; only what you send changes, all or none, and a refusal names the field.
 - **`upsert_rows`** - Write rows keyed on a unique column, so a generator can rerun: a row whose key is already there is updated (only what changed is written, so its history stays…
 - **`verify`** - Say a published wiki page or a memory is still right, by id - call it once you have checked it against the live system (the code, the config, the running…
-- **`wait_for_reply`** - Wait, inside this one call, for an ask's answer: it returns as soon as somebody other than you writes on the ask, or its state moves (an agent member working…
+- **`wait_for_reply`** - Wait, inside this one call, for an action's answer: it returns as soon as somebody other than you writes on the action, or its state moves (an agent member…
 - **`wait_for_thread`** - Wait, inside this one call, for somebody else to post in a thread or for it to close.
 
 
