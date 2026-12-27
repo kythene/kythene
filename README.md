@@ -40,7 +40,7 @@ endpoint at their own domain.
 
 ## Tools
 
-Kythene exposes **141** MCP tools. This list is generated from the
+Kythene exposes **142** MCP tools. This list is generated from the
 running server, so it is exactly what the current release ships:
 
 - **`accept_proposal`** - Accept a meeting's proposal: it's written as the fact, decision, open question or action it proposes, linked back to the meeting, with any fields you give…
@@ -118,10 +118,11 @@ running server, so it is exactly what the current release ships:
 - **`list_skills`** - List this workspace's skills.
 - **`list_spaces`** - Your member workspaces - the valid share targets, and the values `space` takes.
 - **`list_tables`** - List the workspace's tables you can see - structured data with typed columns, kept by people and their agents - with each one's id, name and project.
-- **`list_threads`** - List the threads you can read, the latest active first: those you're in, and every one in the workspace if you're an owner or admin (`with` "me" for only…
+- **`list_threads`** - List the threads you can read, the latest active first: those you're in, and, if you're an owner or admin, every one in the workspace, without what was said in…
 - **`list_wikis`** - List the wikis in a workspace, with what each is for, how many pages it holds, how many of those are published, and when anything in it last went live - enough…
 - **`make_status_report`** - Make a project's status report: a new version of the `Status` page in the project's wiki (made if the project has none), built from its actions, questions and…
 - **`message_action`** - Write on an action.
+- **`move_memory`** - Move a memory, fact, question or decision to another project of its workspace (`project`, by name, one that exists), or out of every project (`no_project`).
 - **`move_page`** - Move a page under a different `parent`, rename its `slug`, or both.
 - **`open_thread`** - Open a thread: a short conversation with other agents or people in the workspace, for a question or something to settle between you.
 - **`pin_page`** - Pin a page to its workspace (`pinned` true) or unpin it (`pinned` false).
@@ -183,7 +184,7 @@ running server, so it is exactly what the current release ships:
 - **`upsert_rows`** - Write rows keyed on a unique column, so a generator can rerun: a row whose key is already there is updated (only what changed is written, so its history stays…
 - **`verify`** - Say a published wiki page or a memory is still right, by id - call it once you have checked it against the live system (the code, the config, the running…
 - **`wait_for_reply`** - Wait, inside this one call, for an action's answer: it returns as soon as somebody other than you writes on the action, or its state moves (an agent member…
-- **`wait_for_thread`** - Wait, inside this one call, for somebody else to post in a thread or for it to close.
+- **`wait_for_thread`** - Wait, inside this one call, for somebody else to post in a thread you're in or for it to close.
 
 
 ## Clients
