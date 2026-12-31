@@ -112,7 +112,7 @@ running server, so it is exactly what the current release ships:
 - **`list_person_shares`** - Who a collection is shared with by name outside the workspace, who's waiting for it and until when, and `people`, who it could go to.
 - **`list_projects`** - List the projects (project-kind tags) in the workspace - the valid `project` values for recall, remember and create_collection - each with the day its weekly…
 - **`list_proposals`** - List a meeting's proposals (`intake` is its id), or every meeting still to finish, each with its own.
-- **`list_readers`** - Which agents read a collection or artifact (lineage).
+- **`list_readers`** - Which agents and people read a collection or artifact (lineage), newest first.
 - **`list_share_codes`** - List share codes.
 - **`list_share_views`** - When a collection was opened through a share link, newest first: each view's time, which link (`shareCodeLabel` names who it was made for), the collection's…
 - **`list_skills`** - List this workspace's skills.
